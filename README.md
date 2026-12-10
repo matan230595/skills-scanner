@@ -8,6 +8,8 @@ Then connect them to the tools you use, with a preview and your approval before 
 
 [**Download for Windows**](../../releases/latest) · Free · Windows 10 / 11 (x64) · English and Hebrew
 
+**English** · [עברית](README.he.md) · [Website](https://matan230595.github.io/skills-scanner/)
+
 ![The Skills Scanner dashboard](screenshots/dashboard.webp)
 
 </div>
@@ -148,23 +150,3 @@ Free to use. See the terms of use ([`LICENSE.txt`](LICENSE.txt)) and the third-p
 
 Copyright (c) 2026 Matan Elkayam.
 
----
-
-<div dir="rtl">
-
-## בעברית
-
-**Skills Scanner** מראה במקום אחד את כל הסקילים, שרתי ה-MCP והסוכנים של כלי ה-AI במחשב Windows. הוא מראה מה מותקן, מה כל פריט עושה ולאילו כלים הוא מחובר. אפשר גם לחבר סקילים ושרתי MCP לסוכנים, תמיד עם תצוגה מקדימה ואישור שלכם לפני כל שינוי, ועם ביטול בלחיצה.
-
-![לוח הבקרה בעברית](screenshots/dashboard-he.webp)
-
-- **הורדה:** מ-[**Releases**](../../releases/latest). התקנה בלחיצה כפולה, בלי הרשאות מנהל.
-- **אזהרת SmartScreen:** קובץ ההתקנה לא חתום, ולכן Windows מזהיר בפעם הראשונה. כדי להמשיך: "מידע נוסף" ← "הפעל בכל זאת". אפשר לוודא שהקובץ הוא הקובץ שפורסם כאן לפי `SHA256SUMS.txt`.
-- **פרטיות:**
-  - ערכי סודות לא נקראים אף פעם.
-  - אין טלמטריה.
-  - האפליקציה פונה לרשת רק כשלוחצים על "בדיקת עדכונים" או על "בדוק חיבור".
-- **שפה:** עברית או אנגלית, בהגדרות ← שפה. ברירת המחדל לפי שפת Windows.
-- **עדכון:** הגדרות ← אודות ועדכונים ← בדיקת עדכונים.
-
-</div>

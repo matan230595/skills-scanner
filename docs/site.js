@@ -55,7 +55,7 @@
   function showShot(name, instant) {
     current = name;
     var t = TOUR[name];
-    var src = 'img/' + (name === 'dashboard' && he ? 'dashboard-he' : name) + '.webp';
+    var src = 'img/' + (he ? 'he/' : '') + name + '.webp';   // every screen in the page's language
     var swap = function () { img.src = src; img.alt = he ? t[2] : t[0]; cap.textContent = he ? t[3] : t[1]; img.classList.remove('fade'); };
     if (instant || img.getAttribute('src') === src) { swap(); return; }
     img.classList.add('fade');
@@ -77,7 +77,7 @@
     });
   });
   // the shots preload, so switching tabs never waits on the network
-  Object.keys(TOUR).concat(['dashboard-he']).forEach(function (n) { var p = new Image(); p.src = 'img/' + n + '.webp'; });
+  Object.keys(TOUR).forEach(function (n) { ['', 'he/'].forEach(function (d) { var p = new Image(); p.src = 'img/' + d + n + '.webp'; }); });
 
   /* ---------- latest version: only a plain version number and a download link on our own release path are used ---------- */
   function latest() {
