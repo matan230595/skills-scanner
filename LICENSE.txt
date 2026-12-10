@@ -1,0 +1,34 @@
+Skills Scanner - Terms of Use
+Copyright (c) 2026 Matan Elkayam. All rights reserved.
+
+1. Permission. You may download, install and use Skills Scanner free of charge, on any number of your own computers, for personal or
+   work use. You may pass on the unmodified installer file together with these terms.
+2. Restrictions. You may not sell Skills Scanner, distribute a modified copy, or remove these terms or the copyright notice.
+3. Your data stays on your computer. Skills Scanner reads files on your computer to build its list. It does not send anything over the
+   network, has no telemetry and no account. The one exception is "Check connection" for an MCP server, which runs only when you click
+   it and contacts only the server you chose. Values of secrets (keys, tokens, passwords) are not read or shown.
+4. Changes it makes. Skills Scanner changes files only through a plan that you see and approve first, and keeps a log that lets you undo
+   each change.
+5. No warranty. Skills Scanner is provided "as is", without warranty of any kind, express or implied, including fitness for a particular
+   purpose. You use it at your own risk; keep your own backups.
+6. Limitation of liability. To the extent the law allows, the author is not liable for any damage, loss of data or loss of profit
+   arising from the use of, or inability to use, Skills Scanner.
+7. Third-party components are used under their own licenses: see THIRD-PARTY-NOTICES.txt in this folder.
+
+--------------------------------------------------------------------------------------------------------------------------------------
+
+Skills Scanner - תנאי שימוש
+כל הזכויות שמורות (c) 2026 מתן אלקיים (Matan Elkayam).
+
+1. רשות שימוש. מותר להוריד, להתקין ולהשתמש ב-Skills Scanner בחינם, על כל מספר של מחשבים שלך, לשימוש אישי או לעבודה. מותר להעביר
+   הלאה את קובץ ההתקנה כמו שהוא, יחד עם התנאים האלה.
+2. הגבלות. אסור למכור את Skills Scanner, להפיץ עותק שעבר שינוי, או להסיר את התנאים האלה ואת הודעת זכויות היוצרים.
+3. המידע שלך נשאר במחשב שלך. Skills Scanner קורא קבצים במחשב כדי לבנות את הרשימה שלו. הוא לא שולח שום דבר ברשת, אין בו טלמטריה
+   ואין בו חשבון. החריג היחיד הוא "בדוק חיבור" לשרת MCP, שפועל רק כשלוחצים עליו ופונה רק לשרת שבחרת. ערכים של סודות (מפתחות,
+   אסימונים, סיסמאות) לא נקראים ולא מוצגים.
+4. שינויים שהוא עושה. Skills Scanner משנה קבצים רק דרך תוכנית שמוצגת לך ומאושרת על ידך מראש, ושומר יומן שמאפשר לבטל כל שינוי.
+5. בלי אחריות. Skills Scanner ניתן "כמו שהוא" (AS IS), בלי אחריות מכל סוג, מפורשת או משתמעת, כולל התאמה למטרה מסוימת. השימוש
+   באחריותך, ועליך לשמור גיבויים משלך.
+6. הגבלת חבות. ככל שהחוק מתיר, המחבר אינו אחראי לשום נזק, אובדן מידע או אובדן רווח שנובעים מהשימוש ב-Skills Scanner או מחוסר
+   היכולת להשתמש בו.
+7. רכיבי צד שלישי משמשים לפי הרישיונות שלהם: ראו THIRD-PARTY-NOTICES.txt בתיקייה הזו.
