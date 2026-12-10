@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills Scanner - every AI skill, MCP server and agent on your PC, in one place</title>
+<meta name="description" content="A free Windows app that maps the AI skills, MCP servers and agents of Claude Code, Cursor, Codex, Gemini CLI and 18 more tools - and connects them safely, with a preview, approval and undo.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="Skills Scanner">
+<meta property="og:description" content="Every AI skill, MCP server and agent on your Windows PC, in one place.">
+<meta property="og:image" content="https://matan230595.github.io/skills-scanner/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-he="דלג לתוכן">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="#top"><img src="img/icon.png" alt="" width="28" height="28"><span>Skills Scanner</span></a>
+  <nav aria-label="Sections" data-he-aria-label="מקטעים">
+    <a href="#what" data-he="מה הוא מוצא">What it finds</a>
+    <a href="#tour" data-he="סיור">Tour</a>
+    <a href="#safe" data-he="שינויים בטוחים">Safe changes</a>
+    <a href="#privacy" data-he="פרטיות">Privacy</a>
+    <a href="#faq" data-he="שאלות">FAQ</a>
+  </nav>
+  <button type="button" class="lang" id="lang" aria-label="עברית" lang="he">עברית</button>
+  <a class="btn small dl" href="https://github.com/matan230595/skills-scanner/releases/latest" data-he="הורדה">Download</a>
+</header>
+
+<main id="main">
+<!-- ============ hero ============ -->
+<section class="hero" id="top">
+  <div class="hero-text">
+    <p class="eyebrow" data-he="ל-Windows · חינם · עברית ואנגלית">For Windows · Free · English and Hebrew</p>
+    <h1><span data-he="כל סקיל, שרת MCP">Every AI skill, MCP server</span> <span class="grad" data-he="וסוכן במחשב שלך.">and agent on your PC.</span> <span data-he="במקום אחד.">In one place.</span></h1>
+    <p class="lede" data-he="Skills Scanner ממפה את מה ש-Claude Code, ‏Cursor, ‏Codex, ‏Gemini CLI ועוד 18 כלים התקינו אצלך, מסביר מה כל פריט עושה ולאן הוא מחובר, ומחבר סקילים ושרתי MCP לסוכנים, עם תצוגה מקדימה, אישור וביטול.">Skills Scanner maps what Claude Code, Cursor, Codex, Gemini CLI and 18 more tools have installed, explains what each item does and where it is connected, and connects skills and MCP servers to your agents, with a preview, your approval and undo.</p>
+    <div class="cta">
+      <a class="btn primary big" id="dlMain" href="https://github.com/matan230595/skills-scanner/releases/latest">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+        <span data-he="הורדה ל-Windows">Download for Windows</span>
+      </a>
+      <span class="ver" id="ver" data-he="Windows 10 / 11 · ‏64 ביט">Windows 10 / 11 · 64-bit</span>
+    </div>
+    <p class="fine" data-he="קובץ ההתקנה לא חתום, ולכן Windows יזהיר בפעם הראשונה: &quot;מידע נוסף&quot; ← &quot;הפעל בכל זאת&quot;.">The installer is not code-signed, so Windows warns the first time: More info → Run anyway.</p>
+  </div>
+  <div class="orbit" aria-hidden="true">
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <img class="panda" src="img/panda.webp" alt="" width="320" height="320">
+    <div class="sat a0 k-skills"><b data-he="סקילים">Skills</b></div>
+    <div class="sat a60 k-mcp"><b data-he="MCP">MCP</b></div>
+    <div class="sat a120 k-agents"><b data-he="סוכנים">Agents</b></div>
+    <div class="sat a180 k-conn"><b data-he="חיבורים">Connections</b></div>
+    <div class="sat a240 k-tools"><b data-he="כלי פיתוח">Dev tools</b></div>
+    <div class="sat a300 k-ai"><b data-he="הגדרות AI">AI settings</b></div>
+  </div>
+</section>
+
+<!-- ============ the problem ============ -->
+<section class="problem">
+  <div class="scatter" aria-hidden="true">
+    <code>%USERPROFILE%\.claude\skills\pdf</code><code>.cursor\mcp.json</code><code>AppData\Roaming\Claude\claude_desktop_config.json</code>
+    <code>.agents\skills\git-helper</code><code>.codex\skills</code><code>.claude\plugins\cache\…</code><code>.gemini\settings.json</code>
+    <code>.codeium\windsurf\mcp_config.json</code><code>.continue\agents</code><code>project\.env</code><code>.config\opencode\skills</code>
+    <code>AppData\Roaming\Code\User\mcp.json</code><code>.claude\agents\reviewer.md</code><code>.codebuddy\skills</code>
+  </div>
+  <div class="problem-text">
+    <h2 data-he="ההגדרות שלך מפוזרות בעשרות תיקיות נסתרות.">Your AI setup lives in dozens of hidden folders.</h2>
+    <p data-he="סקילים בשלוש תיקיות שונות, שרתי MCP בחמישה פורמטים של JSON, סוכנים, קובצי מפתחות ומטמונים של תוספים. אף אחד לא זוכר מה מותקן איפה, איזה עותק עדכני, ואיזה כלי באמת רואה סקיל.">Skills in three different folders, MCP servers in five JSON formats, agents, key files and plugin caches. Nobody remembers what is installed where, which copy is current, or which tool actually sees a skill.</p>
+    <p class="answer" data-he="Skills Scanner קורא את הכול ומציג רשימה אחת שאפשר לחפש בה.">Skills Scanner reads all of it and gives you one list you can search.</p>
+  </div>
+</section>
+
+<!-- ============ categories ============ -->
+<section id="what" class="section">
+  <h2 class="center" data-he="שש קטגוריות, כל הכלים">Six categories, every tool</h2>
+  <div class="cats">
+    <article class="cat k-skills"><h3 data-he="סקילים">Skills</h3><p data-he="תיקיות SKILL.md בכל תיקיית סקילים של כל סוכן, במטמוני תוספים ובתיקיות שתוסיפו.">SKILL.md folders in every agent's skill folder, plugin caches and folders you add.</p></article>
+    <article class="cat k-mcp"><h3 data-he="שרתי MCP">MCP servers</h3><p data-he="כל שרת בכל קובץ הגדרות, עם כפתור &quot;בדוק חיבור&quot;.">Every server in every config file, with a Test connection button.</p></article>
+    <article class="cat k-agents"><h3 data-he="סוכנים">Agents</h3><p data-he="הגדרות סוכנים של Claude Code, ‏Cursor, ‏Continue, ‏CodeBuddy ו-opencode, וקובצי AGENT.md.">Agent definitions of Claude Code, Cursor, Continue, CodeBuddy and opencode, and AGENT.md files.</p></article>
+    <article class="cat k-conn"><h3 data-he="חיבורים">Connections</h3><p data-he="קובצי env ומפתחות. רק שמות: ערכים לא נקראים ולא מוצגים אף פעם.">.env and key files. Names only: values are never read or shown.</p></article>
+    <article class="cat k-tools"><h3 data-he="כלי פיתוח">Dev tools</h3><p data-he="כלים ב-PATH ‏(node, ‏python, ‏git, ‏docker…), חבילות npm גלובליות ו-NVM. שום דבר לא מורץ.">CLIs on your PATH (node, python, git, docker…), global npm packages and NVM. Nothing is run.</p></article>
+    <article class="cat k-ai"><h3 data-he="הגדרות AI">AI settings</h3><p data-he="תיקיות ההגדרות של Claude, ‏Cursor, ‏Copilot, ‏ChatGPT ועוד, וקובצי הגדרות AI.">Settings folders of Claude, Cursor, Copilot, ChatGPT and more, and AI config files.</p></article>
+  </div>
+  <div class="tools">
+    <p class="tools-title" data-he="22 כלים מזוהים">22 tools recognized</p>
+    <ul>
+      <li>Claude Code</li><li>Claude Desktop</li><li>Cursor</li><li>VS Code</li><li>Windsurf</li><li>Gemini CLI</li><li>Codex</li><li>opencode</li>
+      <li>Continue</li><li>Cline</li><li>Roo</li><li>Kilo Code</li><li>CodeBuddy</li><li>Augment</li><li>Factory</li><li>Junie</li><li>Kiro</li>
+      <li>Trae</li><li>Qoder</li><li>Qwen</li><li>Lingma</li><li>Grok</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ tour ============ -->
+<section id="tour" class="section">
+  <h2 class="center" data-he="סיור באפליקציה">A tour</h2>
+  <div class="tabs" role="tablist" aria-label="Screens" data-he-aria-label="מסכים">
+    <button type="button" role="tab" id="t-dashboard" aria-controls="tourPanel" aria-selected="true" data-shot="dashboard" data-he="לוח בקרה">Dashboard</button>
+    <button type="button" role="tab" id="t-explorer" aria-controls="tourPanel" aria-selected="false" tabindex="-1" data-shot="explorer" data-he="סייר">Explorer</button>
+    <button type="button" role="tab" id="t-drawer" aria-controls="tourPanel" aria-selected="false" tabindex="-1" data-shot="drawer" data-he="פרטים">Details</button>
+    <button type="button" role="tab" id="t-hub" aria-controls="tourPanel" aria-selected="false" tabindex="-1" data-shot="hub" data-he="Hub">Hub</button>
+    <button type="button" role="tab" id="t-health" aria-controls="tourPanel" aria-selected="false" tabindex="-1" data-shot="health" data-he="בריאות">Health</button>
+    <button type="button" role="tab" id="t-export" aria-controls="tourPanel" aria-selected="false" tabindex="-1" data-shot="export" data-he="ייצוא">Export</button>
+    <button type="button" role="tab" id="t-palette" aria-controls="tourPanel" aria-selected="false" tabindex="-1" data-shot="palette" data-he="פלטת פקודות">Ctrl+K</button>
+  </div>
+  <div class="window" id="tourPanel" role="tabpanel" aria-labelledby="t-dashboard">
+    <div class="titlebar" aria-hidden="true"><img src="img/icon.png" alt="" width="14" height="14"> Skills Scanner<span class="dots"><i></i><i></i><i></i></span></div>
+    <img id="tourImg" src="img/dashboard.webp" width="1500" height="900" alt="The dashboard: counts in six categories and what changed since the previous scan">
+  </div>
+  <p class="caption" id="tourCap" aria-live="polite">Counts in six categories, and what was added, removed or changed since the previous scan.</p>
+</section>
+
+<!-- ============ safe changes ============ -->
+<section id="safe" class="section safe">
+  <h2 class="center" data-he="כל שינוי: תוכנית, אישור, יומן, ביטול">Every change: plan, approve, journal, undo</h2>
+  <p class="center sub" data-he="ה-Hub מחבר סקיל ל-Cursor, משתף שרת MCP בין סוכנים, או מתקין סקיל מתיקייה או מ-zip אחרי בדיקת תוכן. אף פעם לא ברקע ואף פעם לא מסריקה מתוזמנת.">The Hub connects a skill to Cursor, shares an MCP server between agents, or installs a skill from a folder or a zip after a content check. Never in the background, never from a scheduled scan.</p>
+  <ol class="steps">
+    <li><span class="n">1</span><h3 data-he="תוכנית">Plan</h3><p data-he="רואים בדיוק מה ייווצר או ישתנה, וכמה קבצים יימחקו (בדרך כלל 0).">See exactly what will be created or changed, and how many files will be deleted (normally 0).</p></li>
+    <li><span class="n">2</span><h3 data-he="אישור">Approve</h3><p data-he="מסמנים &quot;קראתי&quot; ומאשרים בחלון של Windows. מקש תועה לא מאשר.">Tick "I have read the preview" and confirm in a Windows dialog. A stray key can't approve.</p></li>
+    <li><span class="n">3</span><h3 data-he="יומן">Journal</h3><p data-he="כל שינוי נרשם, עם גיבוי של מה שהוא נגע בו.">Every change is recorded, with a backup of anything it touched.</p></li>
+    <li><span class="n">4</span><h3 data-he="ביטול">Undo</h3><p data-he="לחיצה אחת מחזירה את המצב המדויק שהיה.">One click restores the exact previous state.</p></li>
+  </ol>
+</section>
+
+<!-- ============ privacy ============ -->
+<section id="privacy" class="section privacy">
+  <div class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+  <h2 data-he="הנתונים שלך נשארים אצלך.">Your data stays on your computer.</h2>
+  <ul class="checks">
+    <li data-he="קריאה בלבד כברירת מחדל. כתיבה רק כשמאשרים תוכנית, וכל כתיבה ניתנת לביטול.">Read-only by default. It writes only when you approve a plan, and every write can be undone.</li>
+    <li data-he="ערכי סודות לא נקראים ולא מוצגים אף פעם. מקובצי env רק שמות המשתנים.">Secret values are never read or shown. For .env files, only the variable names.</li>
+    <li data-he="בלי חשבון ובלי טלמטריה.">No account and no telemetry.</li>
+    <li data-he="רשת רק בלחיצה: &quot;בדיקת עדכונים&quot; שואלת את GitHub מה הגרסה האחרונה, ו&quot;בדוק חיבור&quot; פונה לשרת MCP אחד שבחרתם.">Online only when you click: Check for updates asks GitHub for the latest version, and Test connection contacts one MCP server you chose.</li>
+  </ul>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="section faq">
+  <h2 class="center" data-he="שאלות">Questions</h2>
+  <details><summary data-he="למה Windows מזהיר כשמריצים את קובץ ההתקנה?">Why does Windows warn about the installer?</summary>
+    <p data-he="הקובץ לא חתום בחתימת קוד. לחצו &quot;מידע נוסף&quot; ואז &quot;הפעל בכל זאת&quot;. כדי לוודא שהקובץ הוא הקובץ שפורסם, השוו את ה-SHA-256 שלו ל-SHA256SUMS.txt שבאותה גרסה.">It is not code-signed. Click More info, then Run anyway. To make sure the file is the one published, compare its SHA-256 with SHA256SUMS.txt in the same release.</p></details>
+  <details><summary data-he="האם הוא משנה את קובצי ההגדרות שלי?">Does it change my config files?</summary>
+    <p data-he="רק כשאתם מאשרים תוכנית ב-Hub. סריקה רק קוראת.">Only when you approve a plan in the Hub. Scans only read.</p></details>
+  <details><summary data-he="צריך הרשאות מנהל?">Does it need admin rights?</summary>
+    <p data-he="לא. הוא מותקן למשתמש הנוכחי בלבד, ומוסר דרך הגדרות Windows ← אפליקציות.">No. It installs for the current user only, and is removed from Windows Settings → Apps.</p></details>
+  <details><summary data-he="עובד בלי אינטרנט?">Does it work offline?</summary>
+    <p data-he="כן, לגמרי. האינטרנט משמש רק לשני הכפתורים שלמעלה.">Yes, completely. The internet is used only for the two buttons above.</p></details>
+  <details><summary data-he="למה קובץ ההתקנה שוקל 120MB?">Why is the installer 120 MB?</summary>
+    <p data-he="הוא כולל את סביבת ההרצה של ‎.NET, כך שלא צריך להתקין שום דבר אחר.">It includes the .NET runtime, so nothing else needs to be installed.</p></details>
+  <details><summary data-he="איך מעדכנים?">How do I update?</summary>
+    <p data-he="הגדרות ← אודות ועדכונים ← בדיקת עדכונים. גרסה חדשה מותקנת מעל הקיימת ושומרת את הנתונים וההגדרות.">Settings → About and updates → Check for updates. A new version installs over the current one and keeps your data and settings.</p></details>
+</section>
+
+<!-- ============ final CTA ============ -->
+<section class="final">
+  <img src="img/panda.webp" alt="" width="120" height="120">
+  <h2 data-he="תראו מה מותקן אצלכם.">See what is really installed.</h2>
+  <a class="btn primary big" id="dlEnd" href="https://github.com/matan230595/skills-scanner/releases/latest"><span data-he="הורדה ל-Windows">Download for Windows</span></a>
+  <p class="fine" data-he="חינם · Windows 10 / 11 · ‏64 ביט">Free · Windows 10 / 11 · 64-bit</p>
+</section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Matan Elkayam</span>
+  <a href="https://github.com/matan230595/skills-scanner" data-he="GitHub">GitHub</a>
+  <a href="https://github.com/matan230595/skills-scanner/blob/main/LICENSE.txt" data-he="תנאי שימוש">Terms of use</a>
+  <a href="https://github.com/matan230595/skills-scanner/issues" data-he="דיווח על תקלה">Report a problem</a>
+</footer>
+</body>
+</html>
