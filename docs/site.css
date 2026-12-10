@@ -193,3 +193,28 @@ h1 { font: 400 clamp(42px, 6vw, 78px)/1.02 var(--display); letter-spacing: -.5px
 .k-skills { --c: var(--c-skills); } .k-mcp { --c: var(--c-mcp); } .k-agents { --c: var(--c-agents); }
 .k-conn { --c: var(--c-conn); } .k-tools { --c: var(--c-tools); } .k-ai { --c: var(--c-ai); }
 .a0 { --a: 0deg; } .a60 { --a: 60deg; } .a120 { --a: 120deg; } .a180 { --a: 180deg; } .a240 { --a: 240deg; } .a300 { --a: 300deg; }
+
+/* ---------- demo video ---------- */
+.demo { padding-top: 40px; }
+.demo-window { position: relative; margin-top: 40px; }
+.demo-window #demoImg { display: block; width: 100%; height: auto; }
+.play { position: absolute; left: 50%; top: 52%; translate: -50% -50%; width: 92px; height: 92px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #7f8dff, #8f5bff); box-shadow: 0 0 0 10px rgba(127,141,255,.18), 0 20px 60px -10px rgba(110,120,255,.9); }
+.play svg { width: 40px; height: 40px; fill: currentColor; margin-inline-start: 6px; }
+[dir=rtl] .play svg { margin-inline-start: 0; margin-inline-end: 6px; }
+.play:hover { transform: scale(1.05); }
+
+/* ---------- download count ---------- */
+.dls { color: var(--c-skills); font-size: 15px; font-weight: 600; }
+
+/* ---------- what's new ---------- */
+.news { max-width: 860px; }
+.releases { list-style: none; padding: 0; margin: 36px 0 20px; display: grid; gap: 14px; }
+.releases li { padding: 20px 24px; border-radius: 18px; background: var(--glass); border: 1px solid var(--edge); }
+.releases li:first-child { border-color: color-mix(in srgb, var(--c-skills) 55%, transparent); box-shadow: 0 0 40px -18px var(--c-skills); }
+.rel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.rel-head b { font: 400 24px var(--display); }
+.rel-head time { color: var(--txt-faint); font-size: 14px; }
+.releases p { color: var(--txt-dim); margin: 8px 0 0; font-size: 16px; }
+.more { color: var(--c-mcp); text-decoration: none; font-weight: 600; }
+.more:hover { text-decoration: underline; }

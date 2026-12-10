@@ -1,9 +1,8 @@
-// Skills Scanner landing page: language switch, screen tour, latest-version link, reveal on scroll. Text only (textContent), never markup.
+// Skills Scanner landing page: language switch, screen tour, demo video, releases (version, what's new, downloads), reveal on scroll. Text only (textContent), never markup.
 (function () {
   'use strict';
   var root = document.documentElement;
   var REPO = 'matan230595/skills-scanner';
-  var RELEASES = 'https://github.com/' + REPO + '/releases/latest';
 
   /* ---------- language ---------- */
   var texts = Array.prototype.slice.call(document.querySelectorAll('[data-he]'));
@@ -42,6 +41,9 @@
     btn.setAttribute('aria-label', he ? 'English' : 'עברית');
     document.title = he ? 'Skills Scanner - כל הסקילים, שרתי ה-MCP והסוכנים במחשב, במקום אחד' : 'Skills Scanner - every AI skill, MCP server and agent on your PC, in one place';
     showShot(current, true);
+    demoImg.src = demoSrc();
+    renderNews();
+    renderDownloads();
     try { localStorage.setItem('ss-lang', he ? 'he' : 'en'); } catch (e) { /* private mode */ }
   }
   document.getElementById('lang').addEventListener('click', function () { applyLang(!he); });
@@ -79,43 +81,133 @@
   // the shots preload, so switching tabs never waits on the network
   Object.keys(TOUR).forEach(function (n) { ['', 'he/'].forEach(function (d) { var p = new Image(); p.src = 'img/' + d + n + '.webp'; }); });
 
-  /* ---------- latest version: only a plain version number and a download link on our own release path are used ---------- */
-  function latest() {
+  /* ---------- releases: one request feeds the version line, the download link, "What's new" and the download count ----------
+     Only plain values are used: a version number, dates, numbers, a download link on our own release path, and text set with textContent. */
+  var DOWNLOADS_MIN = 50;     // the count is shown only once it says something
+  var releases = [];
+  var downloads = 0;
+  var SEMVER = /^v?\d+(\.\d+){1,3}$/;
+
+  function installer(rel) {
+    return (rel.assets || []).filter(function (a) {
+      return a && typeof a.browser_download_url === 'string' && /\/SkillsScanner-Setup-[\d.]+-x64\.exe$/.test(a.browser_download_url)
+        && a.browser_download_url.indexOf('https://github.com/' + REPO + '/releases/download/') === 0;
+    })[0];
+  }
+
+  // a release's summary: <!-- summary-he: ... --> / <!-- summary-en: ... --> in its notes (GitHub does not show comments),
+  // else the bold titles of its first list ("- **Check for updates.** ...")
+  function summary(rel, lang) {
+    var body = typeof rel.body === 'string' ? rel.body : '';
+    var m = new RegExp('<!--\\s*summary-' + lang + ':\\s*([\\s\\S]*?)-->').exec(body);
+    if (m) return m[1].replace(/\s+/g, ' ').trim().slice(0, 400);
+    var titles = [];
+    body.split('\n').forEach(function (l) { var t = /^\s*-\s+\*\*(.+?)\*\*/.exec(l); if (t && titles.length < 4) titles.push(t[1].replace(/[.:]$/, '')); });
+    return titles.join(' · ').slice(0, 400);
+  }
+
+  function renderNews() {
+    var list = document.getElementById('newsList');
+    var section = document.getElementById('news');
+    if (!releases.length) return;
+    list.textContent = '';
+    releases.slice(0, 3).forEach(function (rel) {
+      var li = document.createElement('li');
+      var head = document.createElement('div'); head.className = 'rel-head';
+      var v = document.createElement('b'); v.textContent = (he ? 'גרסה ' : 'Version ') + rel.tag_name.replace(/^v/, '');
+      var d = document.createElement('time');
+      var when = new Date(rel.published_at);
+      if (!isNaN(when)) { d.dateTime = rel.published_at; d.textContent = when.toLocaleDateString(he ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+      head.appendChild(v); head.appendChild(d);
+      var p = document.createElement('p');
+      p.textContent = summary(rel, he ? 'he' : 'en') || summary(rel, 'en');
+      li.appendChild(head); li.appendChild(p);
+      list.appendChild(li);
+    });
+    section.hidden = false;
+  }
+
+  function renderDownloads() {
+    var el = document.getElementById('dls');
+    if (downloads < DOWNLOADS_MIN) { el.hidden = true; return; }
+    el.textContent = he ? downloads.toLocaleString('he-IL') + ' הורדות' : downloads.toLocaleString('en-US') + ' downloads';
+    el.hidden = false;
+  }
+
+  function loadReleases() {
     if (!window.fetch) return;
-    fetch('https://api.github.com/repos/' + REPO + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (rel) {
-        if (!rel || typeof rel.tag_name !== 'string' || !/^v?\d+(\.\d+){1,3}$/.test(rel.tag_name)) return;
+    fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=20', { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (all) {
+        if (!Array.isArray(all)) return;
+        releases = all.filter(function (r) { return r && !r.draft && !r.prerelease && typeof r.tag_name === 'string' && SEMVER.test(r.tag_name); });
+        if (!releases.length) return;
+        downloads = releases.reduce(function (n, r) { var a = installer(r); return n + (a && typeof a.download_count === 'number' ? a.download_count : 0); }, 0);
+        var rel = releases[0];
         var v = rel.tag_name.replace(/^v/, '');
-        var asset = (rel.assets || []).filter(function (a) {
-          return a && typeof a.browser_download_url === 'string' && /\/SkillsScanner-Setup-[\d.]+-x64\.exe$/.test(a.browser_download_url)
-            && a.browser_download_url.indexOf('https://github.com/' + REPO + '/releases/download/') === 0;
-        })[0];
+        var asset = installer(rel);
         if (asset) ['dlMain', 'dlEnd'].forEach(function (id) { document.getElementById(id).href = asset.browser_download_url; });
         var ver = document.getElementById('ver');
         var mb = asset && asset.size ? ' · ' + Math.round(asset.size / 1048576) + ' MB' : '';
         ver.setAttribute('data-en', 'Version ' + v + mb + ' · Windows 10 / 11 · 64-bit');
         ver.setAttribute('data-he', 'גרסה ' + v + mb + ' · Windows 10 / 11 · ‏64 ביט');
         ver.textContent = ver.getAttribute(he ? 'data-he' : 'data-en');
+        renderNews();
+        renderDownloads();
       })
       .catch(function () { /* offline or rate-limited: the links already point at the latest release page */ });
+  }
+
+  /* ---------- demo video: an animated WebP, loaded when it comes near; with reduced motion it waits for a click ---------- */
+  var demoImg = document.getElementById('demoImg');
+  var demoPlay = document.getElementById('demoPlay');
+  var demoOn = false;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function demoSrc() { return demoOn ? 'img/demo-' + (he ? 'he' : 'en') + '.webp' : 'img/' + (he ? 'he/' : '') + 'dashboard.webp'; }
+  function startDemo() { demoOn = true; demoPlay.hidden = true; demoImg.src = demoSrc(); }
+  demoPlay.addEventListener('click', startDemo);
+  function demo() {
+    if (reduced) { demoPlay.hidden = false; return; }
+    whenNear(demoImg, 300, startDemo);
+    checkPending();
+  }
+
+
+  /* ---------- "when it comes near": an IntersectionObserver, plus a plain position check on scroll in case its callbacks never come
+     (some embedded and background browsers draw no frames), so nothing can stay hidden ---------- */
+  var pending = [];
+  function checkPending() {
+    var limit = window.innerHeight * 0.92;
+    pending = pending.filter(function (p) {
+      var r = p.el.getBoundingClientRect();
+      if (r.top < limit + p.ahead && r.bottom > -p.ahead) { p.cb(); return false; }
+      return true;
+    });
+  }
+  window.addEventListener('scroll', checkPending, { passive: true });
+  window.addEventListener('resize', checkPending);
+  function whenNear(el, ahead, cb) {
+    var done = false;
+    var once = function () { if (!done) { done = true; cb(); } };
+    pending.push({ el: el, ahead: ahead, cb: once });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); once(); } }, { rootMargin: ahead + 'px 0px ' + (ahead || -40) + 'px 0px' });
+      io.observe(el);
+    }
   }
 
   /* ---------- reveal on scroll ---------- */
   function reveal() {
     var items = document.querySelectorAll('.section h2, .cat, .steps li, .window, .privacy, .problem-text, .faq details, .final');
-    if (!('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
     Array.prototype.forEach.call(items, function (el) {
       el.classList.add('reveal');
       // cards and steps come in one after another, in their own order
       if (el.classList.contains('cat') || el.parentNode.classList.contains('steps')) {
         el.style.transitionDelay = Array.prototype.indexOf.call(el.parentNode.children, el) * 90 + 'ms';
       }
-      io.observe(el);
+      whenNear(el, 0, function () { el.classList.add('in'); });
     });
+    checkPending();
   }
 
   var saved = null;
@@ -124,5 +216,6 @@
   if (/[?&]lang=en\b/.test(location.search)) wantHe = false;
   if (wantHe) applyLang(true);
   reveal();
-  latest();
+  demo();
+  loadReleases();
 }());

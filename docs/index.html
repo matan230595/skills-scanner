@@ -22,6 +22,7 @@
   <a class="brand" href="#top"><img src="img/icon.png" alt="" width="28" height="28"><span>Skills Scanner</span></a>
   <nav aria-label="Sections" data-he-aria-label="מקטעים">
     <a href="#what" data-he="מה הוא מוצא">What it finds</a>
+    <a href="#demo" data-he="הדגמה">Demo</a>
     <a href="#tour" data-he="סיור">Tour</a>
     <a href="#safe" data-he="שינויים בטוחים">Safe changes</a>
     <a href="#privacy" data-he="פרטיות">Privacy</a>
@@ -44,6 +45,7 @@
         <span data-he="הורדה ל-Windows">Download for Windows</span>
       </a>
       <span class="ver" id="ver" data-he="Windows 10 / 11 · ‏64 ביט">Windows 10 / 11 · 64-bit</span>
+      <span class="dls" id="dls" hidden></span>
     </div>
     <p class="fine" data-he="קובץ ההתקנה לא חתום, ולכן Windows יזהיר בפעם הראשונה: &quot;מידע נוסף&quot; ← &quot;הפעל בכל זאת&quot;.">The installer is not code-signed, so Windows warns the first time: More info → Run anyway.</p>
   </div>
@@ -57,6 +59,21 @@
     <div class="sat a240 k-tools"><b data-he="כלי פיתוח">Dev tools</b></div>
     <div class="sat a300 k-ai"><b data-he="הגדרות AI">AI settings</b></div>
   </div>
+</section>
+
+<!-- ============ demo video ============ -->
+<section id="demo" class="section demo">
+  <h2 class="center" data-he="25 שניות באפליקציה">25 seconds in the app</h2>
+  <p class="center sub" data-he="מחפשים, פותחים פריט ובונים תוכנית ב-Hub. שום דבר לא נכתב עד שמאשרים.">Search, open an item, and build a plan in the Hub. Nothing is written until you approve.</p>
+  <div class="window demo-window">
+    <div class="titlebar" aria-hidden="true"><img src="img/icon.png" alt="" width="14" height="14"> Skills Scanner<span class="dots"><i></i><i></i><i></i></span></div>
+    <img id="demoImg" src="img/dashboard.webp" width="1200" height="720"
+         alt="A short recording: searching for pdf in the explorer, opening an item, and building a plan in the Hub with 0 deletions, then ticking the approval box">
+    <button type="button" class="play" id="demoPlay" hidden aria-label="Play the demo" data-he-aria-label="הפעלת ההדגמה">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+  </div>
+  <p class="caption" data-he="נתוני דמו. ההקלטה נעצרת לפני האישור.">Demo data. The recording stops before approving.</p>
 </section>
 
 <!-- ============ the problem ============ -->
@@ -136,6 +153,13 @@
     <li data-he="בלי חשבון ובלי טלמטריה.">No account and no telemetry.</li>
     <li data-he="רשת רק בלחיצה: &quot;בדיקת עדכונים&quot; שואלת את GitHub מה הגרסה האחרונה, ו&quot;בדוק חיבור&quot; פונה לשרת MCP אחד שבחרתם.">Online only when you click: Check for updates asks GitHub for the latest version, and Test connection contacts one MCP server you chose.</li>
   </ul>
+</section>
+
+<!-- ============ what's new (from the GitHub releases; hidden until they load) ============ -->
+<section id="news" class="section news" hidden>
+  <h2 class="center" data-he="מה חדש">What's new</h2>
+  <ol class="releases" id="newsList"></ol>
+  <p class="center"><a class="more" href="https://github.com/matan230595/skills-scanner/releases" data-he="כל הגרסאות ←">All versions →</a></p>
 </section>
 
 <!-- ============ FAQ ============ -->
