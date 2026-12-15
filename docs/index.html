@@ -3,15 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skills Scanner - every AI skill, MCP server and agent on your PC, in one place</title>
-<meta name="description" content="A free Windows app that maps the AI skills, MCP servers and agents of Claude Code, Cursor, Codex, Gemini CLI and 18 more tools - and connects them safely, with a preview, approval and undo.">
+<title>Skills Scanner: every AI skill and MCP server on Windows</title>
+<meta name="description" content="Free Windows app that finds every AI skill, MCP server and agent of Claude Code, Cursor, Codex and 19 more tools, and connects them with preview and undo.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
-<meta property="og:title" content="Skills Scanner">
-<meta property="og:description" content="Every AI skill, MCP server and agent on your Windows PC, in one place.">
+<link rel="canonical" href="https://matan230595.github.io/skills-scanner/">
+<meta name="author" content="Matan Elkayam">
+<meta name="theme-color" content="#060811">
+<meta property="og:site_name" content="Skills Scanner">
+<meta property="og:title" content="Skills Scanner: every AI skill and MCP server on Windows">
+<meta property="og:description" content="Every AI skill, MCP server and agent on your Windows PC, in one place. Free, local, read-only by default.">
+<meta property="og:url" content="https://matan230595.github.io/skills-scanner/">
 <meta property="og:image" content="https://matan230595.github.io/skills-scanner/img/og.jpg">
+<meta property="og:image:alt" content="The Skills Scanner dashboard: counts of MCP servers, skills, connections, dev tools, AI settings and agents">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="he_IL">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://matan230595.github.io/skills-scanner/#app",
+      "name": "Skills Scanner",
+      "description": "A free Windows app that maps the AI skills, MCP servers, agents, connections, dev tools and AI settings that 22 AI coding tools (Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI, Codex and more) have installed, and connects skills and MCP servers to agents with a preview, approval, journal and undo.",
+      "url": "https://matan230595.github.io/skills-scanner/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+      "inLanguage": ["en", "he"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "downloadUrl": "https://github.com/matan230595/skills-scanner/releases/latest",
+      "releaseNotes": "https://github.com/matan230595/skills-scanner/releases",
+      "screenshot": "https://matan230595.github.io/skills-scanner/img/og.jpg",
+      "featureList": [
+        "Finds SKILL.md skills in every agent's skill folder and plugin cache",
+        "Lists every MCP server in every config file, with a Test connection button",
+        "Finds agent definitions of Claude Code, Cursor, Continue, CodeBuddy and opencode",
+        "Lists .env and key files by variable name only; secret values are never read",
+        "Connects a skill or MCP server to another agent with a plan, approval, journal and one-click undo",
+        "Works offline, with no account and no telemetry"
+      ],
+      "author": { "@id": "https://matan230595.github.io/skills-scanner/#author" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://matan230595.github.io/skills-scanner/#author",
+      "name": "Matan Elkayam",
+      "url": "https://github.com/matan230595"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Why does Windows warn about the installer?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It is not code-signed. Click More info, then Run anyway. To make sure the file is the one published, compare its SHA-256 with SHA256SUMS.txt in the same release." } },
+        { "@type": "Question", "name": "Does it change my config files?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Only when you approve a plan in the Hub. Scans only read." } },
+        { "@type": "Question", "name": "Does it need admin rights?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It installs for the current user only, and is removed from Windows Settings → Apps." } },
+        { "@type": "Question", "name": "Does it work offline?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, completely. The internet is used only for Check for updates and Test connection, and only when you click them." } },
+        { "@type": "Question", "name": "Why is the installer 120 MB?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It includes the .NET runtime, so nothing else needs to be installed." } },
+        { "@type": "Question", "name": "How do I update?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Settings → About and updates → Check for updates. A new version installs over the current one and keeps your data and settings." } }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="stylesheet" href="site.css">
 <script src="site.js" defer></script>
 </head>
@@ -175,7 +238,7 @@
   <details><summary data-he="צריך הרשאות מנהל?">Does it need admin rights?</summary>
     <p data-he="לא. הוא מותקן למשתמש הנוכחי בלבד, ומוסר דרך הגדרות Windows ← אפליקציות.">No. It installs for the current user only, and is removed from Windows Settings → Apps.</p></details>
   <details><summary data-he="עובד בלי אינטרנט?">Does it work offline?</summary>
-    <p data-he="כן, לגמרי. האינטרנט משמש רק לשני הכפתורים שלמעלה.">Yes, completely. The internet is used only for the two buttons above.</p></details>
+    <p data-he="כן, לגמרי. האינטרנט משמש רק ל&quot;בדיקת עדכונים&quot; ול&quot;בדוק חיבור&quot;, ורק כשלוחצים עליהם.">Yes, completely. The internet is used only for Check for updates and Test connection, and only when you click them.</p></details>
   <details><summary data-he="למה קובץ ההתקנה שוקל 120MB?">Why is the installer 120 MB?</summary>
     <p data-he="הוא כולל את סביבת ההרצה של ‎.NET, כך שלא צריך להתקין שום דבר אחר.">It includes the .NET runtime, so nothing else needs to be installed.</p></details>
   <details><summary data-he="איך מעדכנים?">How do I update?</summary>

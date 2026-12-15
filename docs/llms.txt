@@ -1,0 +1,50 @@
+# Skills Scanner
+
+> Skills Scanner is a free Windows 10/11 desktop app that maps every AI skill, MCP server and agent that AI coding tools have installed on a PC, explains what each item is and where it is connected, and connects skills and MCP servers to other agents with a preview, explicit approval, a journal and one-click undo. It runs locally, is read-only by default, needs no account and sends no telemetry. The interface is in English and Hebrew.
+
+Made by Matan Elkayam. Download: https://github.com/matan230595/skills-scanner/releases/latest
+
+## What it finds (six categories)
+
+- Skills: SKILL.md folders in every agent's skill folder (for example `.claude\skills`, `.cursor\skills`, `.agents\skills`, `.codex\skills`), plugin caches, and folders the user adds.
+- MCP servers: every server in every MCP config file (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf and more), with a "Test connection" button.
+- Agents: agent definitions of Claude Code, Cursor, Continue, CodeBuddy and opencode, and AGENT.md files.
+- Connections: .env and key files. Only variable names are listed; secret values are never read or shown.
+- Dev tools: CLIs on the PATH (node, python, git, docker and others), global npm packages and NVM. Nothing is executed.
+- AI settings: settings folders of Claude, Cursor, Copilot, ChatGPT and more, and AI config files.
+
+## Recognized tools (22)
+
+Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI, Codex, opencode, Continue, Cline, Roo, Kilo Code, CodeBuddy, Augment, Factory, Junie, Kiro, Trae, Qoder, Qwen, Lingma, Grok.
+
+## How changes work (the Hub)
+
+The Hub can link a skill to another tool (for example to Cursor), share an MCP server between agents, or install a skill from a folder or a zip after a content check. Every change follows the same four steps:
+
+1. Plan: shows exactly what will be created or changed, and how many files will be deleted (normally 0).
+2. Approve: the user ticks "I have read the preview" and confirms in a Windows dialog.
+3. Journal: every change is recorded, with a backup of anything it touched.
+4. Undo: one click restores the exact previous state.
+
+Nothing is written in the background or from a scheduled scan.
+
+## Privacy and network
+
+- Read-only by default; writes only after the user approves a plan.
+- No account, no telemetry, works fully offline.
+- Network only on click: "Check for updates" asks GitHub for the latest version number, and "Test connection" contacts one MCP server the user chose.
+
+## Install facts
+
+- Windows 10 or 11, 64-bit. Installs for the current user only; no admin rights needed.
+- The installer (about 120 MB) includes the .NET runtime.
+- The installer is not code-signed, so Windows SmartScreen warns on first run (More info → Run anyway). Each release publishes SHA256SUMS.txt for verification.
+- Updates: Settings → About and updates → Check for updates. A new version installs over the old one and keeps data and settings.
+
+## Links
+
+- Website: https://matan230595.github.io/skills-scanner/
+- Hebrew version of the website: https://matan230595.github.io/skills-scanner/?lang=he
+- Releases and changelog: https://github.com/matan230595/skills-scanner/releases
+- README: https://github.com/matan230595/skills-scanner#readme
+- Report a problem: https://github.com/matan230595/skills-scanner/issues

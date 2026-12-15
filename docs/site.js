@@ -50,7 +50,7 @@
     btn.textContent = he ? 'English' : 'עברית';
     btn.setAttribute('lang', he ? 'en' : 'he');
     btn.setAttribute('aria-label', he ? 'English' : 'עברית');
-    document.title = he ? 'Skills Scanner - כל הסקילים, שרתי ה-MCP והסוכנים במחשב, במקום אחד' : 'Skills Scanner - every AI skill, MCP server and agent on your PC, in one place';
+    document.title = he ? 'Skills Scanner: כל הסקילים ושרתי ה-MCP במחשב Windows' : 'Skills Scanner: every AI skill and MCP server on Windows';
     showShot(current, true);
     demoImg.src = demoSrc();
     renderNews();
@@ -227,8 +227,9 @@
 
   var saved = null;
   try { saved = localStorage.getItem('ss-lang'); } catch (e) { /* private mode */ }
-  var wantHe = saved ? saved === 'he' : /^he\b/i.test(navigator.language || '') || /[?&]lang=he\b/.test(location.search);
-  if (/[?&]lang=en\b/.test(location.search)) wantHe = false;
+  // a link with ?lang=he or ?lang=en wins over the saved choice, so a shared link opens in the language it was shared in
+  var asked = /[?&]lang=(he|en)\b/.exec(location.search);
+  var wantHe = asked ? asked[1] === 'he' : saved ? saved === 'he' : /^he\b/i.test(navigator.language || '');
   if (wantHe) applyLang(true);
   reveal();
   demo();
