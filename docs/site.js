@@ -29,11 +29,22 @@
   var current = 'dashboard';
   var he = false;
 
+  // Hebrew text with Latin runs (product names, versions, sizes): each run is isolated (LRI ... PDI), so a number never lands on the
+  // wrong side of its neighbor ("124 MB" next to "Windows 10 / 11"). A Hebrew prefix ("ש-", "ל-") is glued to its run with a word
+  // joiner, so a line never breaks between them. A run never ends with a dot: the sentence's period stays outside, on the RTL side.
+  var LATIN = /([\u05D0-\u05EA]-)?(\.?[A-Za-z0-9](?:[A-Za-z0-9 .\/+:_~\\%#-]*[A-Za-z0-9])?)/g;
+  function bidi(text) {
+    return String(text).replace(/[\u2060\u2066-\u2069]/g, '').replace(LATIN, function (m, prefix, run) {
+      return (prefix ? prefix + '\u2060' : '') + '\u2066' + run + '\u2069';
+    });
+  }
+  function heText(text) { return he ? bidi(text) : text; }
+
   function applyLang(toHe) {
     he = toHe;
     root.lang = he ? 'he' : 'en';
     root.dir = he ? 'rtl' : 'ltr';
-    texts.forEach(function (el) { el.textContent = el.getAttribute(he ? 'data-he' : 'data-en'); });
+    texts.forEach(function (el) { el.textContent = heText(el.getAttribute(he ? 'data-he' : 'data-en')); });
     labels.forEach(function (el) { el.setAttribute('aria-label', el.getAttribute(he ? 'data-he-aria-label' : 'data-en-aria-label')); });
     var btn = document.getElementById('lang');
     btn.textContent = he ? 'English' : 'עברית';
@@ -58,7 +69,7 @@
     current = name;
     var t = TOUR[name];
     var src = 'img/' + (he ? 'he/' : '') + name + '.webp';   // every screen in the page's language
-    var swap = function () { img.src = src; img.alt = he ? t[2] : t[0]; cap.textContent = he ? t[3] : t[1]; img.classList.remove('fade'); };
+    var swap = function () { img.src = src; img.alt = he ? t[2] : t[0]; cap.textContent = heText(he ? t[3] : t[1]); img.classList.remove('fade'); };
     if (instant || img.getAttribute('src') === src) { swap(); return; }
     img.classList.add('fade');
     setTimeout(swap, 180);
@@ -114,13 +125,13 @@
     releases.slice(0, 3).forEach(function (rel) {
       var li = document.createElement('li');
       var head = document.createElement('div'); head.className = 'rel-head';
-      var v = document.createElement('b'); v.textContent = (he ? 'גרסה ' : 'Version ') + rel.tag_name.replace(/^v/, '');
+      var v = document.createElement('b'); v.textContent = heText((he ? 'גרסה ' : 'Version ') + rel.tag_name.replace(/^v/, ''));
       var d = document.createElement('time');
       var when = new Date(rel.published_at);
       if (!isNaN(when)) { d.dateTime = rel.published_at; d.textContent = when.toLocaleDateString(he ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
       head.appendChild(v); head.appendChild(d);
       var p = document.createElement('p');
-      p.textContent = summary(rel, he ? 'he' : 'en') || summary(rel, 'en');
+      p.textContent = heText(summary(rel, he ? 'he' : 'en') || summary(rel, 'en'));
       li.appendChild(head); li.appendChild(p);
       list.appendChild(li);
     });
@@ -151,7 +162,7 @@
         var mb = asset && asset.size ? ' · ' + Math.round(asset.size / 1048576) + ' MB' : '';
         ver.setAttribute('data-en', 'Version ' + v + mb + ' · Windows 10 / 11 · 64-bit');
         ver.setAttribute('data-he', 'גרסה ' + v + mb + ' · Windows 10 / 11 · ‏64 ביט');
-        ver.textContent = ver.getAttribute(he ? 'data-he' : 'data-en');
+        ver.textContent = heText(ver.getAttribute(he ? 'data-he' : 'data-en'));
         renderNews();
         renderDownloads();
       })
@@ -161,11 +172,15 @@
   /* ---------- demo video: an animated WebP, loaded when it comes near; with reduced motion it waits for a click ---------- */
   var demoImg = document.getElementById('demoImg');
   var demoPlay = document.getElementById('demoPlay');
+  var demoPause = document.getElementById('demoPause');
   var demoOn = false;
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function demoSrc() { return demoOn ? 'img/demo-' + (he ? 'he' : 'en') + '.webp' : 'img/' + (he ? 'he/' : '') + 'dashboard.webp'; }
-  function startDemo() { demoOn = true; demoPlay.hidden = true; demoImg.src = demoSrc(); }
-  demoPlay.addEventListener('click', startDemo);
+  function startDemo() { demoOn = true; demoPlay.hidden = true; demoPause.hidden = false; demoImg.src = demoSrc(); }
+  // stopping goes back to the still shot (an animated WebP cannot pause), and the play button takes the focus
+  function stopDemo() { demoOn = false; demoPause.hidden = true; demoPlay.hidden = false; demoImg.src = demoSrc(); demoPlay.focus(); }
+  demoPlay.addEventListener('click', function () { startDemo(); demoPause.focus(); });
+  demoPause.addEventListener('click', stopDemo);
   function demo() {
     if (reduced) { demoPlay.hidden = false; return; }
     whenNear(demoImg, 300, startDemo);

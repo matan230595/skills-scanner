@@ -203,6 +203,12 @@ h1 { font: 400 clamp(42px, 6vw, 78px)/1.02 var(--display); letter-spacing: -.5px
 .play svg { width: 40px; height: 40px; fill: currentColor; margin-inline-start: 6px; }
 [dir=rtl] .play svg { margin-inline-start: 0; margin-inline-end: 6px; }
 .play:hover { transform: scale(1.05); }
+/* the demo plays by itself, so it can always be stopped (WCAG 2.2.2) */
+.pause { position: absolute; inset-inline-end: 14px; bottom: 14px; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+  color: #fff; background: rgba(6,8,17,.72); border: 1px solid rgba(255,255,255,.35); }
+.pause svg { width: 18px; height: 18px; fill: currentColor; }
+.pause:hover { background: rgba(6,8,17,.9); border-color: #fff; }
+.pause[hidden], .play[hidden] { display: none; }
 
 /* ---------- download count ---------- */
 .dls { color: var(--c-skills); font-size: 15px; font-weight: 600; }
