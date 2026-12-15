@@ -1,14 +1,26 @@
-// Skills Scanner landing page: language switch, screen tour, demo video, releases (version, what's new, downloads), reveal on scroll. Text only (textContent), never markup.
+// Skills Scanner landing page: language pages, screen tour, demo video, releases (version, what's new, downloads), reveal on scroll. Text only (textContent), never markup.
 (function () {
   'use strict';
   var root = document.documentElement;
   var REPO = 'matan230595/skills-scanner';
 
-  /* ---------- language ---------- */
-  var texts = Array.prototype.slice.call(document.querySelectorAll('[data-he]'));
-  texts.forEach(function (el) { el.setAttribute('data-en', el.textContent); });
-  var labels = Array.prototype.slice.call(document.querySelectorAll('[data-he-aria-label]'));
-  labels.forEach(function (el) { el.setAttribute('data-en-aria-label', el.getAttribute('aria-label') || ''); });
+  /* ---------- language: two real pages, / (English) and /he/ (Hebrew, built by tools/build-site.ps1) ----------
+     The page's language comes from its <html lang>. The English page sends a visitor to /he/ when a link asks for it (?lang=he),
+     when they chose Hebrew before, or on a first visit from a Hebrew browser. The Hebrew page never sends anyone away: its address
+     is what search results and shared links point to. */
+  var he = root.lang === 'he';
+  var BASE = (document.currentScript && document.currentScript.src || '').replace(/site\.js(\?.*)?$/, '');   // the site's root, from either page
+  var LANG_KEY = 'ss-lang';
+  function savedLang() { try { return localStorage.getItem(LANG_KEY); } catch (e) { return null; } }
+  function saveLang(l) { try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* private mode */ } }
+  var asked = /[?&]lang=(he|en)\b/.exec(location.search);
+  if (asked) saveLang(asked[1]);
+  if (!he) {
+    var saved = savedLang();
+    var wantHe = asked ? asked[1] === 'he' : saved ? saved === 'he' : /^he\b/i.test(navigator.language || '');
+    if (wantHe) { location.replace(BASE + 'he/' + location.hash); return; }
+  }
+  document.getElementById('lang').addEventListener('click', function () { saveLang(he ? 'en' : 'he'); });
 
   var TOUR = {
     dashboard: ['The dashboard: counts in six categories and what changed since the previous scan', 'Counts in six categories, and what was added, removed or changed since the previous scan.',
@@ -27,7 +39,6 @@
                 'פלטת הפקודות', 'Ctrl+K פותח פלטה לכל פעולה ופריט. / מחפש, ו-G ואחריו D, ‏E, ‏H, ‏S או X עובר בין מסכים.'],
   };
   var current = 'dashboard';
-  var he = false;
 
   // Hebrew text with Latin runs (product names, versions, sizes): each run is isolated (LRI ... PDI), so a number never lands on the
   // wrong side of its neighbor ("124 MB" next to "Windows 10 / 11"). A Hebrew prefix ("ש-", "ל-") is glued to its run with a word
@@ -40,24 +51,6 @@
   }
   function heText(text) { return he ? bidi(text) : text; }
 
-  function applyLang(toHe) {
-    he = toHe;
-    root.lang = he ? 'he' : 'en';
-    root.dir = he ? 'rtl' : 'ltr';
-    texts.forEach(function (el) { el.textContent = heText(el.getAttribute(he ? 'data-he' : 'data-en')); });
-    labels.forEach(function (el) { el.setAttribute('aria-label', el.getAttribute(he ? 'data-he-aria-label' : 'data-en-aria-label')); });
-    var btn = document.getElementById('lang');
-    btn.textContent = he ? 'English' : 'עברית';
-    btn.setAttribute('lang', he ? 'en' : 'he');
-    btn.setAttribute('aria-label', he ? 'English' : 'עברית');
-    document.title = he ? 'Skills Scanner: כל הסקילים ושרתי ה-MCP במחשב Windows' : 'Skills Scanner: every AI skill and MCP server on Windows';
-    showShot(current, true);
-    demoImg.src = demoSrc();
-    renderNews();
-    renderDownloads();
-    try { localStorage.setItem('ss-lang', he ? 'he' : 'en'); } catch (e) { /* private mode */ }
-  }
-  document.getElementById('lang').addEventListener('click', function () { applyLang(!he); });
 
   /* ---------- tour (WAI-ARIA tabs: arrows move, Home/End jump) ---------- */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
@@ -68,7 +61,7 @@
   function showShot(name, instant) {
     current = name;
     var t = TOUR[name];
-    var src = 'img/' + (he ? 'he/' : '') + name + '.webp';   // every screen in the page's language
+    var src = BASE + 'img/' + (he ? 'he/' : '') + name + '.webp';   // every screen in the page's language
     var swap = function () { img.src = src; img.alt = he ? t[2] : t[0]; cap.textContent = heText(he ? t[3] : t[1]); img.classList.remove('fade'); };
     if (instant || img.getAttribute('src') === src) { swap(); return; }
     img.classList.add('fade');
@@ -90,7 +83,7 @@
     });
   });
   // the shots preload, so switching tabs never waits on the network
-  Object.keys(TOUR).forEach(function (n) { ['', 'he/'].forEach(function (d) { var p = new Image(); p.src = 'img/' + d + n + '.webp'; }); });
+  Object.keys(TOUR).forEach(function (n) { ['', 'he/'].forEach(function (d) { var p = new Image(); p.src = BASE + 'img/' + d + n + '.webp'; }); });
 
   /* ---------- releases: one request feeds the version line, the download link, "What's new" and the download count ----------
      Only plain values are used: a version number, dates, numbers, a download link on our own release path, and text set with textContent. */
@@ -160,9 +153,8 @@
         if (asset) ['dlMain', 'dlEnd'].forEach(function (id) { document.getElementById(id).href = asset.browser_download_url; });
         var ver = document.getElementById('ver');
         var mb = asset && asset.size ? ' · ' + Math.round(asset.size / 1048576) + ' MB' : '';
-        ver.setAttribute('data-en', 'Version ' + v + mb + ' · Windows 10 / 11 · 64-bit');
-        ver.setAttribute('data-he', 'גרסה ' + v + mb + ' · Windows 10 / 11 · ‏64 ביט');
-        ver.textContent = heText(ver.getAttribute(he ? 'data-he' : 'data-en'));
+        // the page already says which version it was built for; this only matters when a newer one came out since
+        ver.textContent = he ? bidi('גרסה ' + v + mb + ' · Windows 10 / 11 · \u200f64 ביט') : 'Version ' + v + mb + ' · Windows 10 / 11 · 64-bit';
         renderNews();
         renderDownloads();
       })
@@ -175,7 +167,7 @@
   var demoPause = document.getElementById('demoPause');
   var demoOn = false;
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function demoSrc() { return demoOn ? 'img/demo-' + (he ? 'he' : 'en') + '.webp' : 'img/' + (he ? 'he/' : '') + 'dashboard.webp'; }
+  function demoSrc() { return BASE + (demoOn ? 'img/demo-' + (he ? 'he' : 'en') + '.webp' : 'img/' + (he ? 'he/' : '') + 'dashboard.webp'); }
   function startDemo() { demoOn = true; demoPlay.hidden = true; demoPause.hidden = false; demoImg.src = demoSrc(); }
   // stopping goes back to the still shot (an animated WebP cannot pause), and the play button takes the focus
   function stopDemo() { demoOn = false; demoPause.hidden = true; demoPlay.hidden = false; demoImg.src = demoSrc(); demoPlay.focus(); }
@@ -225,12 +217,6 @@
     checkPending();
   }
 
-  var saved = null;
-  try { saved = localStorage.getItem('ss-lang'); } catch (e) { /* private mode */ }
-  // a link with ?lang=he or ?lang=en wins over the saved choice, so a shared link opens in the language it was shared in
-  var asked = /[?&]lang=(he|en)\b/.exec(location.search);
-  var wantHe = asked ? asked[1] === 'he' : saved ? saved === 'he' : /^he\b/i.test(navigator.language || '');
-  if (wantHe) applyLang(true);
   reveal();
   demo();
   loadReleases();

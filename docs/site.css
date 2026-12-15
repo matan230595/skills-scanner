@@ -44,7 +44,7 @@ h2 { font: 400 clamp(32px, 4.2vw, 52px)/1.1 var(--display); letter-spacing: .3px
 .nav nav { display: flex; gap: 22px; margin-inline-start: auto; }
 .nav nav a { text-decoration: none; color: var(--txt-dim); font-size: 15px; }
 .nav nav a:hover { color: var(--txt); }
-.lang { font: 600 14px var(--ui); color: var(--txt); background: transparent; border: 1px solid var(--edge); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.lang { font: 600 14px var(--ui); color: var(--txt); text-decoration: none; display: inline-block; background: transparent; border: 1px solid var(--edge); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
 .lang:hover { border-color: var(--edge-hi); }
 
 /* ---------- buttons ---------- */

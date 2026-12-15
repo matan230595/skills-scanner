@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills Scanner: כל הסקילים ושרתי ה-MCP במחשב Windows</title>
+<meta name="description" content="אפליקציה חינמית ל-Windows שמוצאת כל סקיל, שרת MCP וסוכן של Claude Code, ‏Cursor, ‏Codex ועוד 19 כלים, ומחברת אותם עם תצוגה מקדימה, אישור וביטול.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://matan230595.github.io/skills-scanner/he/">
+<link rel="alternate" hreflang="en" href="https://matan230595.github.io/skills-scanner/">
+<link rel="alternate" hreflang="he" href="https://matan230595.github.io/skills-scanner/he/">
+<link rel="alternate" hreflang="x-default" href="https://matan230595.github.io/skills-scanner/">
+<meta name="author" content="Matan Elkayam">
+<meta name="theme-color" content="#060811">
+<meta property="og:site_name" content="Skills Scanner">
+<meta property="og:title" content="Skills Scanner: כל הסקילים ושרתי ה-MCP במחשב Windows">
+<meta property="og:description" content="כל סקיל, שרת MCP וסוכן במחשב ה-Windows שלך, במקום אחד. חינם, מקומי, וקריאה בלבד כברירת מחדל.">
+<meta property="og:url" content="https://matan230595.github.io/skills-scanner/he/">
+<meta property="og:image" content="https://matan230595.github.io/skills-scanner/img/og.jpg">
+<meta property="og:image:alt" content="לוח הבקרה של Skills Scanner: ספירות של שרתי MCP, סקילים, חיבורים, כלי פיתוח, הגדרות AI וסוכנים">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.png">
+<link rel="apple-touch-icon" href="../img/icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://matan230595.github.io/skills-scanner/#app",
+      "name": "Skills Scanner",
+      "description": "אפליקציה חינמית ל-Windows שממפה את הסקילים, שרתי ה-MCP, הסוכנים, החיבורים, כלי הפיתוח והגדרות ה-AI ש-22 כלי קוד מבוססי AI ‏(Claude Code, ‏Claude Desktop, ‏Cursor, ‏VS Code, ‏Windsurf, ‏Gemini CLI, ‏Codex ועוד) התקינו, ומחברת סקילים ושרתי MCP לסוכנים עם תצוגה מקדימה, אישור, יומן וביטול.",
+      "url": "https://matan230595.github.io/skills-scanner/he/",
+      "inLanguage": [
+        "en",
+        "he"
+      ],
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows 10, ‏Windows 11 ‏(64 ביט)",
+      "softwareVersion": "1.0.43",
+      "fileSize": "124 MB",
+      "dateModified": "2026-12-16",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "downloadUrl": "https://github.com/matan230595/skills-scanner/releases/download/v1.0.43/SkillsScanner-Setup-1.0.43-x64.exe",
+      "releaseNotes": "https://github.com/matan230595/skills-scanner/releases",
+      "screenshot": "https://matan230595.github.io/skills-scanner/img/og.jpg",
+      "featureList": [
+        "מוצאת סקילים (SKILL.md) בכל תיקיית סקילים של כל סוכן ובמטמוני תוספים",
+        "מציגה כל שרת MCP בכל קובץ הגדרות, עם כפתור \"בדוק חיבור\"",
+        "מוצאת הגדרות סוכנים של Claude Code, ‏Cursor, ‏Continue, ‏CodeBuddy ו-opencode",
+        "מציגה קובצי env ומפתחות לפי שמות המשתנים בלבד. ערכי סודות לא נקראים",
+        "מחברת סקיל או שרת MCP לסוכן אחר עם תוכנית, אישור, יומן וביטול בלחיצה",
+        "עובדת בלי אינטרנט, בלי חשבון ובלי טלמטריה"
+      ],
+      "author": {
+        "@id": "https://matan230595.github.io/skills-scanner/#author"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://matan230595.github.io/skills-scanner/#author",
+      "name": "Matan Elkayam",
+      "url": "https://github.com/matan230595"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "he",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "למה Windows מזהיר כשמריצים את קובץ ההתקנה?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "הקובץ לא חתום בחתימת קוד. לחצו \"מידע נוסף\" ואז \"הפעל בכל זאת\". כדי לוודא שהקובץ הוא הקובץ שפורסם, השוו את ה-SHA-256 שלו ל-SHA256SUMS.txt שבאותה גרסה."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "האם הוא משנה את קובצי ההגדרות שלי?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "רק כשאתם מאשרים תוכנית ב-Hub. סריקה רק קוראת."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "צריך הרשאות מנהל?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "לא. הוא מותקן למשתמש הנוכחי בלבד, ומוסר דרך הגדרות Windows ← אפליקציות."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "עובד בלי אינטרנט?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "כן, לגמרי. האינטרנט משמש רק ל\"בדיקת עדכונים\" ול\"בדוק חיבור\", ורק כשלוחצים עליהם."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "למה קובץ ההתקנה שוקל 120MB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "הוא כולל את סביבת ההרצה של .NET, כך שלא צריך להתקין שום דבר אחר."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "איך מעדכנים?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "הגדרות ← אודות ועדכונים ← בדיקת עדכונים. גרסה חדשה מותקנת מעל הקיימת ושומרת את הנתונים וההגדרות."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../site.css">
+<script src="../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-he="דלג לתוכן">דלג לתוכן</a>
+
+<header class="nav">
+  <a class="brand" href="#top"><img src="../img/icon.png" alt="" width="28" height="28"><span>Skills Scanner</span></a>
+  <nav aria-label="מקטעים" data-he-aria-label="מקטעים">
+    <a href="#what" data-he="מה הוא מוצא">מה הוא מוצא</a>
+    <a href="#demo" data-he="הדגמה">הדגמה</a>
+    <a href="#tour" data-he="סיור">סיור</a>
+    <a href="#safe" data-he="שינויים בטוחים">שינויים בטוחים</a>
+    <a href="#privacy" data-he="פרטיות">פרטיות</a>
+    <a href="#faq" data-he="שאלות">שאלות</a>
+  </nav>
+  <a class="lang" id="lang" href="../" hreflang="en" lang="en">English</a>
+  <a class="btn small dl" href="https://github.com/matan230595/skills-scanner/releases/latest" data-he="הורדה">הורדה</a>
+</header>
+
+<main id="main">
+<!-- ============ hero ============ -->
+<section class="hero" id="top">
+  <div class="hero-text">
+    <p class="eyebrow" data-he="ל-Windows · חינם · עברית ואנגלית">ל-⁠⁦Windows⁩ · חינם · עברית ואנגלית</p>
+    <h1><span data-he="כל סקיל, שרת MCP">כל סקיל, שרת ⁦MCP⁩</span> <span class="grad" data-he="וסוכן במחשב שלך.">וסוכן במחשב שלך.</span> <span data-he="במקום אחד.">במקום אחד.</span></h1>
+    <p class="lede" data-he="Skills Scanner ממפה את מה ש-Claude Code, ‏Cursor, ‏Codex, ‏Gemini CLI ועוד 18 כלים התקינו אצלך, מסביר מה כל פריט עושה ולאן הוא מחובר, ומחבר סקילים ושרתי MCP לסוכנים, עם תצוגה מקדימה, אישור וביטול.">⁦Skills Scanner⁩ ממפה את מה ש-⁠⁦Claude Code⁩, ‏⁦Cursor⁩, ‏⁦Codex⁩, ‏⁦Gemini CLI⁩ ועוד ⁦18⁩ כלים התקינו אצלך, מסביר מה כל פריט עושה ולאן הוא מחובר, ומחבר סקילים ושרתי ⁦MCP⁩ לסוכנים, עם תצוגה מקדימה, אישור וביטול.</p>
+    <div class="cta">
+      <a class="btn primary big" id="dlMain" href="https://github.com/matan230595/skills-scanner/releases/download/v1.0.43/SkillsScanner-Setup-1.0.43-x64.exe">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+        <span data-he="הורדה ל-Windows">הורדה ל-⁠⁦Windows⁩</span>
+      </a>
+      <span class="ver" id="ver" data-he="גרסה 1.0.43 · 124 MB · Windows 10 / 11 · ‏64 ביט">גרסה ⁦1.0.43⁩ · ⁦124 MB⁩ · ⁦Windows 10 / 11⁩ · ‏⁦64⁩ ביט</span>
+      <span class="dls" id="dls" hidden></span>
+    </div>
+    <p class="fine" data-he="קובץ ההתקנה לא חתום, ולכן Windows יזהיר בפעם הראשונה: &quot;מידע נוסף&quot; ← &quot;הפעל בכל זאת&quot;.">קובץ ההתקנה לא חתום, ולכן ⁦Windows⁩ יזהיר בפעם הראשונה: "מידע נוסף" ← "הפעל בכל זאת".</p>
+  </div>
+  <div class="orbit" aria-hidden="true">
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <img class="panda" src="../img/panda.webp" alt="" width="320" height="320">
+    <div class="sat a0 k-skills"><b data-he="סקילים">סקילים</b></div>
+    <div class="sat a60 k-mcp"><b data-he="MCP">⁦MCP⁩</b></div>
+    <div class="sat a120 k-agents"><b data-he="סוכנים">סוכנים</b></div>
+    <div class="sat a180 k-conn"><b data-he="חיבורים">חיבורים</b></div>
+    <div class="sat a240 k-tools"><b data-he="כלי פיתוח">כלי פיתוח</b></div>
+    <div class="sat a300 k-ai"><b data-he="הגדרות AI">הגדרות ⁦AI⁩</b></div>
+  </div>
+</section>
+
+<!-- ============ demo video ============ -->
+<section id="demo" class="section demo">
+  <h2 class="center" data-he="25 שניות באפליקציה">⁦25⁩ שניות באפליקציה</h2>
+  <p class="center sub" data-he="מחפשים, פותחים פריט ובונים תוכנית ב-Hub. שום דבר לא נכתב עד שמאשרים.">מחפשים, פותחים פריט ובונים תוכנית ב-⁠⁦Hub⁩. שום דבר לא נכתב עד שמאשרים.</p>
+  <div class="window demo-window">
+    <div class="titlebar" aria-hidden="true"><img src="../img/icon.png" alt="" width="14" height="14"> Skills Scanner<span class="dots"><i></i><i></i><i></i></span></div>
+    <img id="demoImg" src="../img/he/dashboard.webp" width="1200" height="720"
+         alt="הקלטה קצרה: חיפוש pdf בסייר, פתיחת פריט ובניית תוכנית ב-Hub עם 0 מחיקות, ואז סימון תיבת האישור"
+         data-he-alt="הקלטה קצרה: חיפוש pdf בסייר, פתיחת פריט ובניית תוכנית ב-Hub עם 0 מחיקות, ואז סימון תיבת האישור">
+    <button type="button" class="play" id="demoPlay" hidden aria-label="הפעלת ההדגמה" data-he-aria-label="הפעלת ההדגמה">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <button type="button" class="pause" id="demoPause" hidden aria-label="עצירת ההדגמה" data-he-aria-label="עצירת ההדגמה">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+    </button>
+  </div>
+  <p class="caption" data-he="נתוני דמו. ההקלטה נעצרת לפני האישור.">נתוני דמו. ההקלטה נעצרת לפני האישור.</p>
+</section>
+
+<!-- ============ the problem ============ -->
+<section class="problem">
+  <div class="scatter" aria-hidden="true">
+    <code>%USERPROFILE%\.claude\skills\pdf</code><code>.cursor\mcp.json</code><code>AppData\Roaming\Claude\claude_desktop_config.json</code>
+    <code>.agents\skills\git-helper</code><code>.codex\skills</code><code>.claude\plugins\cache\…</code><code>.gemini\settings.json</code>
+    <code>.codeium\windsurf\mcp_config.json</code><code>.continue\agents</code><code>project\.env</code><code>.config\opencode\skills</code>
+    <code>AppData\Roaming\Code\User\mcp.json</code><code>.claude\agents\reviewer.md</code><code>.codebuddy\skills</code>
+  </div>
+  <div class="problem-text">
+    <h2 data-he="ההגדרות שלך מפוזרות בעשרות תיקיות נסתרות.">ההגדרות שלך מפוזרות בעשרות תיקיות נסתרות.</h2>
+    <p data-he="סקילים בשלוש תיקיות שונות, שרתי MCP בחמישה פורמטים של JSON, סוכנים, קובצי מפתחות ומטמונים של תוספים. אף אחד לא זוכר מה מותקן איפה, איזה עותק עדכני, ואיזה כלי באמת רואה סקיל.">סקילים בשלוש תיקיות שונות, שרתי ⁦MCP⁩ בחמישה פורמטים של ⁦JSON⁩, סוכנים, קובצי מפתחות ומטמונים של תוספים. אף אחד לא זוכר מה מותקן איפה, איזה עותק עדכני, ואיזה כלי באמת רואה סקיל.</p>
+    <p class="answer" data-he="Skills Scanner קורא את הכול ומציג רשימה אחת שאפשר לחפש בה.">⁦Skills Scanner⁩ קורא את הכול ומציג רשימה אחת שאפשר לחפש בה.</p>
+  </div>
+</section>
+
+<!-- ============ categories ============ -->
+<section id="what" class="section">
+  <h2 class="center" data-he="שש קטגוריות, כל הכלים">שש קטגוריות, כל הכלים</h2>
+  <div class="cats">
+    <article class="cat k-skills"><h3 data-he="סקילים">סקילים</h3><p data-he="תיקיות SKILL.md בכל תיקיית סקילים של כל סוכן, במטמוני תוספים ובתיקיות שתוסיפו.">תיקיות ⁦SKILL.md⁩ בכל תיקיית סקילים של כל סוכן, במטמוני תוספים ובתיקיות שתוסיפו.</p></article>
+    <article class="cat k-mcp"><h3 data-he="שרתי MCP">שרתי ⁦MCP⁩</h3><p data-he="כל שרת בכל קובץ הגדרות, עם כפתור &quot;בדוק חיבור&quot;.">כל שרת בכל קובץ הגדרות, עם כפתור "בדוק חיבור".</p></article>
+    <article class="cat k-agents"><h3 data-he="סוכנים">סוכנים</h3><p data-he="הגדרות סוכנים של Claude Code, ‏Cursor, ‏Continue, ‏CodeBuddy ו-opencode, וקובצי AGENT.md.">הגדרות סוכנים של ⁦Claude Code⁩, ‏⁦Cursor⁩, ‏⁦Continue⁩, ‏⁦CodeBuddy⁩ ו-⁠⁦opencode⁩, וקובצי ⁦AGENT.md⁩.</p></article>
+    <article class="cat k-conn"><h3 data-he="חיבורים">חיבורים</h3><p data-he="קובצי env ומפתחות. רק שמות: ערכים לא נקראים ולא מוצגים אף פעם.">קובצי ⁦env⁩ ומפתחות. רק שמות: ערכים לא נקראים ולא מוצגים אף פעם.</p></article>
+    <article class="cat k-tools"><h3 data-he="כלי פיתוח">כלי פיתוח</h3><p data-he="כלים ב-PATH ‏(node, ‏python, ‏git, ‏docker…), חבילות npm גלובליות ו-NVM. שום דבר לא מורץ.">כלים ב-⁠⁦PATH⁩ ‏(⁦node⁩, ‏⁦python⁩, ‏⁦git⁩, ‏⁦docker⁩…), חבילות ⁦npm⁩ גלובליות ו-⁠⁦NVM⁩. שום דבר לא מורץ.</p></article>
+    <article class="cat k-ai"><h3 data-he="הגדרות AI">הגדרות ⁦AI⁩</h3><p data-he="תיקיות ההגדרות של Claude, ‏Cursor, ‏Copilot, ‏ChatGPT ועוד, וקובצי הגדרות AI.">תיקיות ההגדרות של ⁦Claude⁩, ‏⁦Cursor⁩, ‏⁦Copilot⁩, ‏⁦ChatGPT⁩ ועוד, וקובצי הגדרות ⁦AI⁩.</p></article>
+  </div>
+  <div class="tools">
+    <p class="tools-title" data-he="22 כלים מזוהים">⁦22⁩ כלים מזוהים</p>
+    <ul>
+      <li>Claude Code</li><li>Claude Desktop</li><li>Cursor</li><li>VS Code</li><li>Windsurf</li><li>Gemini CLI</li><li>Codex</li><li>opencode</li>
+      <li>Continue</li><li>Cline</li><li>Roo</li><li>Kilo Code</li><li>CodeBuddy</li><li>Augment</li><li>Factory</li><li>Junie</li><li>Kiro</li>
+      <li>Trae</li><li>Qoder</li><li>Qwen</li><li>Lingma</li><li>Grok</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ tour ============ -->
+<section id="tour" class="section">
+  <h2 class="center" data-he="סיור באפליקציה">סיור באפליקציה</h2>
+  <div class="tabs" role="tablist" aria-label="מסכים" data-he-aria-label="מסכים">
+    <button type="button" role="tab" id="t-dashboard" aria-controls="tourPanel" aria-selected="true" data-shot="dashboard" data-he="לוח בקרה">לוח בקרה</button>
+    <button type="button" role="tab" id="t-explorer" aria-controls="tourPanel" aria-selected="false" tabindex="-1" data-shot="explorer" data-he="סייר">סייר</button>
+    <button type="button" role="tab" id="t-drawer" aria-controls="tourPanel" aria-selected="false" tabindex="-1" data-shot="drawer" data-he="פרטים">פרטים</button>
+    <button type="button" role="tab" id="t-hub" aria-controls="tourPanel" aria-selected="false" tabindex="-1" data-shot="hub" data-he="Hub">⁦Hub⁩</button>
+    <button type="button" role="tab" id="t-health" aria-controls="tourPanel" aria-selected="false" tabindex="-1" data-shot="health" data-he="בריאות">בריאות</button>
+    <button type="button" role="tab" id="t-export" aria-controls="tourPanel" aria-selected="false" tabindex="-1" data-shot="export" data-he="ייצוא">ייצוא</button>
+    <button type="button" role="tab" id="t-palette" aria-controls="tourPanel" aria-selected="false" tabindex="-1" data-shot="palette" data-he="פלטת פקודות">פלטת פקודות</button>
+  </div>
+  <div class="window" id="tourPanel" role="tabpanel" aria-labelledby="t-dashboard">
+    <div class="titlebar" aria-hidden="true"><img src="../img/icon.png" alt="" width="14" height="14"> Skills Scanner<span class="dots"><i></i><i></i><i></i></span></div>
+    <img id="tourImg" src="../img/he/dashboard.webp" width="1500" height="900" alt="לוח הבקרה: ספירות בשש קטגוריות ומה השתנה מאז הסריקה הקודמת" data-he-alt="לוח הבקרה: ספירות בשש קטגוריות ומה השתנה מאז הסריקה הקודמת">
+  </div>
+  <p class="caption" id="tourCap" aria-live="polite" data-he="ספירות בשש קטגוריות, ומה נוסף, נעלם או השתנה מאז הסריקה הקודמת.">ספירות בשש קטגוריות, ומה נוסף, נעלם או השתנה מאז הסריקה הקודמת.</p>
+</section>
+
+<!-- ============ safe changes ============ -->
+<section id="safe" class="section safe">
+  <h2 class="center" data-he="כל שינוי: תוכנית, אישור, יומן, ביטול">כל שינוי: תוכנית, אישור, יומן, ביטול</h2>
+  <p class="center sub" data-he="ה-Hub מחבר סקיל ל-Cursor, משתף שרת MCP בין סוכנים, או מתקין סקיל מתיקייה או מ-zip אחרי בדיקת תוכן. אף פעם לא ברקע ואף פעם לא מסריקה מתוזמנת.">ה-⁠⁦Hub⁩ מחבר סקיל ל-⁠⁦Cursor⁩, משתף שרת ⁦MCP⁩ בין סוכנים, או מתקין סקיל מתיקייה או מ-⁠⁦zip⁩ אחרי בדיקת תוכן. אף פעם לא ברקע ואף פעם לא מסריקה מתוזמנת.</p>
+  <ol class="steps">
+    <li><span class="n">1</span><h3 data-he="תוכנית">תוכנית</h3><p data-he="רואים בדיוק מה ייווצר או ישתנה, וכמה קבצים יימחקו (בדרך כלל 0).">רואים בדיוק מה ייווצר או ישתנה, וכמה קבצים יימחקו (בדרך כלל ⁦0⁩).</p></li>
+    <li><span class="n">2</span><h3 data-he="אישור">אישור</h3><p data-he="מסמנים &quot;קראתי&quot; ומאשרים בחלון של Windows. מקש תועה לא מאשר.">מסמנים "קראתי" ומאשרים בחלון של ⁦Windows⁩. מקש תועה לא מאשר.</p></li>
+    <li><span class="n">3</span><h3 data-he="יומן">יומן</h3><p data-he="כל שינוי נרשם, עם גיבוי של מה שהוא נגע בו.">כל שינוי נרשם, עם גיבוי של מה שהוא נגע בו.</p></li>
+    <li><span class="n">4</span><h3 data-he="ביטול">ביטול</h3><p data-he="לחיצה אחת מחזירה את המצב המדויק שהיה.">לחיצה אחת מחזירה את המצב המדויק שהיה.</p></li>
+  </ol>
+</section>
+
+<!-- ============ privacy ============ -->
+<section id="privacy" class="section privacy">
+  <div class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+  <h2 data-he="הנתונים שלך נשארים אצלך.">הנתונים שלך נשארים אצלך.</h2>
+  <ul class="checks">
+    <li data-he="קריאה בלבד כברירת מחדל. כתיבה רק כשמאשרים תוכנית, וכל כתיבה ניתנת לביטול.">קריאה בלבד כברירת מחדל. כתיבה רק כשמאשרים תוכנית, וכל כתיבה ניתנת לביטול.</li>
+    <li data-he="ערכי סודות לא נקראים ולא מוצגים אף פעם. מקובצי env רק שמות המשתנים.">ערכי סודות לא נקראים ולא מוצגים אף פעם. מקובצי ⁦env⁩ רק שמות המשתנים.</li>
+    <li data-he="בלי חשבון ובלי טלמטריה.">בלי חשבון ובלי טלמטריה.</li>
+    <li data-he="רשת רק בלחיצה: &quot;בדיקת עדכונים&quot; שואלת את GitHub מה הגרסה האחרונה, ו&quot;בדוק חיבור&quot; פונה לשרת MCP אחד שבחרתם.">רשת רק בלחיצה: "בדיקת עדכונים" שואלת את ⁦GitHub⁩ מה הגרסה האחרונה, ו"בדוק חיבור" פונה לשרת ⁦MCP⁩ אחד שבחרתם.</li>
+  </ul>
+</section>
+
+<!-- ============ what's new (from the GitHub releases; hidden until they load) ============ -->
+<section id="news" class="section news" hidden>
+  <h2 class="center" data-he="מה חדש">מה חדש</h2>
+  <ol class="releases" id="newsList"></ol>
+  <p class="center"><a class="more" href="https://github.com/matan230595/skills-scanner/releases" data-he="כל הגרסאות ←">כל הגרסאות ←</a></p>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="section faq">
+  <h2 class="center" data-he="שאלות">שאלות</h2>
+  <details><summary data-he="למה Windows מזהיר כשמריצים את קובץ ההתקנה?">למה ⁦Windows⁩ מזהיר כשמריצים את קובץ ההתקנה?</summary>
+    <p data-he="הקובץ לא חתום בחתימת קוד. לחצו &quot;מידע נוסף&quot; ואז &quot;הפעל בכל זאת&quot;. כדי לוודא שהקובץ הוא הקובץ שפורסם, השוו את ה-SHA-256 שלו ל-SHA256SUMS.txt שבאותה גרסה.">הקובץ לא חתום בחתימת קוד. לחצו "מידע נוסף" ואז "הפעל בכל זאת". כדי לוודא שהקובץ הוא הקובץ שפורסם, השוו את ה-⁠⁦SHA-256⁩ שלו ל-⁠⁦SHA256SUMS.txt⁩ שבאותה גרסה.</p></details>
+  <details><summary data-he="האם הוא משנה את קובצי ההגדרות שלי?">האם הוא משנה את קובצי ההגדרות שלי?</summary>
+    <p data-he="רק כשאתם מאשרים תוכנית ב-Hub. סריקה רק קוראת.">רק כשאתם מאשרים תוכנית ב-⁠⁦Hub⁩. סריקה רק קוראת.</p></details>
+  <details><summary data-he="צריך הרשאות מנהל?">צריך הרשאות מנהל?</summary>
+    <p data-he="לא. הוא מותקן למשתמש הנוכחי בלבד, ומוסר דרך הגדרות Windows ← אפליקציות.">לא. הוא מותקן למשתמש הנוכחי בלבד, ומוסר דרך הגדרות ⁦Windows⁩ ← אפליקציות.</p></details>
+  <details><summary data-he="עובד בלי אינטרנט?">עובד בלי אינטרנט?</summary>
+    <p data-he="כן, לגמרי. האינטרנט משמש רק ל&quot;בדיקת עדכונים&quot; ול&quot;בדוק חיבור&quot;, ורק כשלוחצים עליהם.">כן, לגמרי. האינטרנט משמש רק ל"בדיקת עדכונים" ול"בדוק חיבור", ורק כשלוחצים עליהם.</p></details>
+  <details><summary data-he="למה קובץ ההתקנה שוקל 120MB?">למה קובץ ההתקנה שוקל ⁦120MB⁩?</summary>
+    <p data-he="הוא כולל את סביבת ההרצה של ‎.NET, כך שלא צריך להתקין שום דבר אחר.">הוא כולל את סביבת ההרצה של ‎⁦.NET⁩, כך שלא צריך להתקין שום דבר אחר.</p></details>
+  <details><summary data-he="איך מעדכנים?">איך מעדכנים?</summary>
+    <p data-he="הגדרות ← אודות ועדכונים ← בדיקת עדכונים. גרסה חדשה מותקנת מעל הקיימת ושומרת את הנתונים וההגדרות.">הגדרות ← אודות ועדכונים ← בדיקת עדכונים. גרסה חדשה מותקנת מעל הקיימת ושומרת את הנתונים וההגדרות.</p></details>
+</section>
+
+<!-- ============ final CTA ============ -->
+<section class="final">
+  <img src="../img/panda.webp" alt="" width="120" height="120">
+  <h2 data-he="תראו מה מותקן אצלכם.">תראו מה מותקן אצלכם.</h2>
+  <a class="btn primary big" id="dlEnd" href="https://github.com/matan230595/skills-scanner/releases/download/v1.0.43/SkillsScanner-Setup-1.0.43-x64.exe"><span data-he="הורדה ל-Windows">הורדה ל-⁠⁦Windows⁩</span></a>
+  <p class="fine" data-he="חינם · Windows 10 / 11 · ‏64 ביט">חינם · ⁦Windows 10 / 11⁩ · ‏⁦64⁩ ביט</p>
+</section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Matan Elkayam</span>
+  <a href="https://github.com/matan230595/skills-scanner" data-he="GitHub">⁦GitHub⁩</a>
+  <a href="https://github.com/matan230595/skills-scanner/blob/main/LICENSE.txt" data-he="תנאי שימוש">תנאי שימוש</a>
+  <a href="https://github.com/matan230595/skills-scanner/issues" data-he="דיווח על תקלה">דיווח על תקלה</a>
+</footer>
+</body>
+</html>

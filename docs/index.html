@@ -7,6 +7,9 @@
 <meta name="description" content="Free Windows app that finds every AI skill, MCP server and agent of Claude Code, Cursor, Codex and 19 more tools, and connects them with preview and undo.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://matan230595.github.io/skills-scanner/">
+<link rel="alternate" hreflang="en" href="https://matan230595.github.io/skills-scanner/">
+<link rel="alternate" hreflang="he" href="https://matan230595.github.io/skills-scanner/he/">
+<link rel="alternate" hreflang="x-default" href="https://matan230595.github.io/skills-scanner/">
 <meta name="author" content="Matan Elkayam">
 <meta name="theme-color" content="#060811">
 <meta property="og:site_name" content="Skills Scanner">
@@ -31,12 +34,22 @@
       "name": "Skills Scanner",
       "description": "A free Windows app that maps the AI skills, MCP servers, agents, connections, dev tools and AI settings that 22 AI coding tools (Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI, Codex and more) have installed, and connects skills and MCP servers to agents with a preview, approval, journal and undo.",
       "url": "https://matan230595.github.io/skills-scanner/",
+      "inLanguage": [
+        "en",
+        "he"
+      ],
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Windows 10, Windows 11 (64-bit)",
-      "inLanguage": ["en", "he"],
+      "softwareVersion": "1.0.43",
+      "fileSize": "124 MB",
+      "dateModified": "2026-12-16",
       "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "downloadUrl": "https://github.com/matan230595/skills-scanner/releases/latest",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "downloadUrl": "https://github.com/matan230595/skills-scanner/releases/download/v1.0.43/SkillsScanner-Setup-1.0.43-x64.exe",
       "releaseNotes": "https://github.com/matan230595/skills-scanner/releases",
       "screenshot": "https://matan230595.github.io/skills-scanner/img/og.jpg",
       "featureList": [
@@ -47,7 +60,9 @@
         "Connects a skill or MCP server to another agent with a plan, approval, journal and one-click undo",
         "Works offline, with no account and no telemetry"
       ],
-      "author": { "@id": "https://matan230595.github.io/skills-scanner/#author" }
+      "author": {
+        "@id": "https://matan230595.github.io/skills-scanner/#author"
+      }
     },
     {
       "@type": "Person",
@@ -57,19 +72,56 @@
     },
     {
       "@type": "FAQPage",
+      "inLanguage": "en",
       "mainEntity": [
-        { "@type": "Question", "name": "Why does Windows warn about the installer?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It is not code-signed. Click More info, then Run anyway. To make sure the file is the one published, compare its SHA-256 with SHA256SUMS.txt in the same release." } },
-        { "@type": "Question", "name": "Does it change my config files?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Only when you approve a plan in the Hub. Scans only read." } },
-        { "@type": "Question", "name": "Does it need admin rights?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. It installs for the current user only, and is removed from Windows Settings → Apps." } },
-        { "@type": "Question", "name": "Does it work offline?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes, completely. The internet is used only for Check for updates and Test connection, and only when you click them." } },
-        { "@type": "Question", "name": "Why is the installer 120 MB?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It includes the .NET runtime, so nothing else needs to be installed." } },
-        { "@type": "Question", "name": "How do I update?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Settings → About and updates → Check for updates. A new version installs over the current one and keeps your data and settings." } }
+        {
+          "@type": "Question",
+          "name": "Why does Windows warn about the installer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is not code-signed. Click More info, then Run anyway. To make sure the file is the one published, compare its SHA-256 with SHA256SUMS.txt in the same release."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it change my config files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only when you approve a plan in the Hub. Scans only read."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it need admin rights?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It installs for the current user only, and is removed from Windows Settings → Apps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, completely. The internet is used only for Check for updates and Test connection, and only when you click them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the installer 120 MB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It includes the .NET runtime, so nothing else needs to be installed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I update?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Settings → About and updates → Check for updates. A new version installs over the current one and keeps your data and settings."
+          }
+        }
       ]
     }
   ]
@@ -91,7 +143,7 @@
     <a href="#privacy" data-he="פרטיות">Privacy</a>
     <a href="#faq" data-he="שאלות">FAQ</a>
   </nav>
-  <button type="button" class="lang" id="lang" aria-label="עברית" lang="he">עברית</button>
+  <a class="lang" id="lang" href="he/" hreflang="he" lang="he">עברית</a>
   <a class="btn small dl" href="https://github.com/matan230595/skills-scanner/releases/latest" data-he="הורדה">Download</a>
 </header>
 
@@ -103,11 +155,11 @@
     <h1><span data-he="כל סקיל, שרת MCP">Every AI skill, MCP server</span> <span class="grad" data-he="וסוכן במחשב שלך.">and agent on your PC.</span> <span data-he="במקום אחד.">In one place.</span></h1>
     <p class="lede" data-he="Skills Scanner ממפה את מה ש-Claude Code, ‏Cursor, ‏Codex, ‏Gemini CLI ועוד 18 כלים התקינו אצלך, מסביר מה כל פריט עושה ולאן הוא מחובר, ומחבר סקילים ושרתי MCP לסוכנים, עם תצוגה מקדימה, אישור וביטול.">Skills Scanner maps what Claude Code, Cursor, Codex, Gemini CLI and 18 more tools have installed, explains what each item does and where it is connected, and connects skills and MCP servers to your agents, with a preview, your approval and undo.</p>
     <div class="cta">
-      <a class="btn primary big" id="dlMain" href="https://github.com/matan230595/skills-scanner/releases/latest">
+      <a class="btn primary big" id="dlMain" href="https://github.com/matan230595/skills-scanner/releases/download/v1.0.43/SkillsScanner-Setup-1.0.43-x64.exe">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
         <span data-he="הורדה ל-Windows">Download for Windows</span>
       </a>
-      <span class="ver" id="ver" data-he="Windows 10 / 11 · ‏64 ביט">Windows 10 / 11 · 64-bit</span>
+      <span class="ver" id="ver" data-he="גרסה 1.0.43 · 124 MB · Windows 10 / 11 · ‏64 ביט">Version 1.0.43 · 124 MB · Windows 10 / 11 · 64-bit</span>
       <span class="dls" id="dls" hidden></span>
     </div>
     <p class="fine" data-he="קובץ ההתקנה לא חתום, ולכן Windows יזהיר בפעם הראשונה: &quot;מידע נוסף&quot; ← &quot;הפעל בכל זאת&quot;.">The installer is not code-signed, so Windows warns the first time: More info → Run anyway.</p>
@@ -131,7 +183,8 @@
   <div class="window demo-window">
     <div class="titlebar" aria-hidden="true"><img src="img/icon.png" alt="" width="14" height="14"> Skills Scanner<span class="dots"><i></i><i></i><i></i></span></div>
     <img id="demoImg" src="img/dashboard.webp" width="1200" height="720"
-         alt="A short recording: searching for pdf in the explorer, opening an item, and building a plan in the Hub with 0 deletions, then ticking the approval box">
+         alt="A short recording: searching for pdf in the explorer, opening an item, and building a plan in the Hub with 0 deletions, then ticking the approval box"
+         data-he-alt="הקלטה קצרה: חיפוש pdf בסייר, פתיחת פריט ובניית תוכנית ב-Hub עם 0 מחיקות, ואז סימון תיבת האישור">
     <button type="button" class="play" id="demoPlay" hidden aria-label="Play the demo" data-he-aria-label="הפעלת ההדגמה">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
     </button>
@@ -192,9 +245,9 @@
   </div>
   <div class="window" id="tourPanel" role="tabpanel" aria-labelledby="t-dashboard">
     <div class="titlebar" aria-hidden="true"><img src="img/icon.png" alt="" width="14" height="14"> Skills Scanner<span class="dots"><i></i><i></i><i></i></span></div>
-    <img id="tourImg" src="img/dashboard.webp" width="1500" height="900" alt="The dashboard: counts in six categories and what changed since the previous scan">
+    <img id="tourImg" src="img/dashboard.webp" width="1500" height="900" alt="The dashboard: counts in six categories and what changed since the previous scan" data-he-alt="לוח הבקרה: ספירות בשש קטגוריות ומה השתנה מאז הסריקה הקודמת">
   </div>
-  <p class="caption" id="tourCap" aria-live="polite">Counts in six categories, and what was added, removed or changed since the previous scan.</p>
+  <p class="caption" id="tourCap" aria-live="polite" data-he="ספירות בשש קטגוריות, ומה נוסף, נעלם או השתנה מאז הסריקה הקודמת.">Counts in six categories, and what was added, removed or changed since the previous scan.</p>
 </section>
 
 <!-- ============ safe changes ============ -->
@@ -249,7 +302,7 @@
 <section class="final">
   <img src="img/panda.webp" alt="" width="120" height="120">
   <h2 data-he="תראו מה מותקן אצלכם.">See what is really installed.</h2>
-  <a class="btn primary big" id="dlEnd" href="https://github.com/matan230595/skills-scanner/releases/latest"><span data-he="הורדה ל-Windows">Download for Windows</span></a>
+  <a class="btn primary big" id="dlEnd" href="https://github.com/matan230595/skills-scanner/releases/download/v1.0.43/SkillsScanner-Setup-1.0.43-x64.exe"><span data-he="הורדה ל-Windows">Download for Windows</span></a>
   <p class="fine" data-he="חינם · Windows 10 / 11 · ‏64 ביט">Free · Windows 10 / 11 · 64-bit</p>
 </section>
 </main>
