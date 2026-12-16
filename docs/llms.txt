@@ -2,7 +2,7 @@
 
 > Skills Scanner is a free Windows 10/11 desktop app that maps every AI skill, MCP server and agent that AI coding tools have installed on a PC, explains what each item is and where it is connected, and connects skills and MCP servers to other agents with a preview, explicit approval, a journal and one-click undo. It runs locally, is read-only by default, needs no account and sends no telemetry. The interface is in English and Hebrew.
 
-Made by Matan Elkayam. Latest version: 1.0.43 (124 MB installer, updated 2026-12-16). Download: https://github.com/matan230595/skills-scanner/releases/download/v1.0.43/SkillsScanner-Setup-1.0.43-x64.exe
+Made by Matan Elkayam. Latest version: 1.0.44 (124 MB installer, updated 2026-12-16). Download: https://github.com/matan230595/skills-scanner/releases/download/v1.0.44/SkillsScanner-Setup-1.0.44-x64.exe
 
 ## What it finds (six categories)
 
